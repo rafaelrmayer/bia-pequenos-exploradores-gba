@@ -22,7 +22,8 @@
 #define B     (1<<1)
 #define START (1<<3)
 
-static uint16_t background[W*H];
+/* Store the 75 KiB background in EWRAM (256 KiB), not IWRAM (32 KiB). */
+static uint16_t background[W*H] __attribute__((section(".ewram")));
 static int32_t fox_x = 25*FX;
 static int32_t fox_y = (GROUND-20)*FX;
 static int32_t fox_vy = 0;
